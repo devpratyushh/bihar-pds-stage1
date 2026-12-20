@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 160" fill="none">
+  <defs>
+    <linearGradient id="sky"><stop stop-color="#103f45"/><stop offset=".58" stop-color="#24746e"/><stop offset="1" stop-color="#66b6a3"/></linearGradient>
+    <linearGradient id="mist"><stop stop-color="#103f45"/><stop offset=".45" stop-color="#103f45" stop-opacity="0"/></linearGradient>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff1ae"/><stop offset="1" stop-color="#ffab44"/></linearGradient>
+    <g id="stalk" stroke="#143f40" stroke-linecap="round" fill="#143f40">
+      <path d="M0 0Q-5 -56 -24 -103" stroke-width="2" fill="none"/>
+      <path d="M-3 -16Q-22 -49 -41 -51Q-22 -53 -3 -24M-8 -46Q0 -72 11 -80Q-1 -61 -7 -40"/>
+      <ellipse cx="-25" cy="-103" rx="3" ry="9" transform="rotate(-25 -25 -103)"/>
+      <path d="M-20 -91Q-31 -93 -36 -103Q-24 -101 -20 -91M-20 -92Q-20 -105 -14 -110Q-10 -98 -20 -92M-16 -79Q-29 -82 -33 -93Q-20 -89 -16 -79M-16 -79Q-17 -92 -10 -99Q-7 -87 -16 -79M-12 -67Q-24 -70 -29 -81Q-17 -78 -12 -67M-12 -67Q-12 -80 -6 -86Q-3 -74 -12 -67"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H580V160H0Z"/>
+  <circle cx="391" cy="77" r="55" fill="#fcdb8b" opacity=".11"/>
+  <circle cx="391" cy="77" r="42" fill="url(#sun)"/>
+  <path stroke="#e2f7e4" opacity=".76" stroke-width="2" stroke-linecap="round" d="M235 32q7 -1 11 5q4 -7 12 -7M273 49q5 -1 9 4q3 -5 10 -6M302 24q4 0 6 3q3 -5 8 -5"/>
+  <path fill="#469b89" d="M0 112Q94 51 190 78T339 82Q402 95 468 60T580 45V160H0Z"/>
+  <path fill="#1d6762" d="M0 83Q110 103 201 79T390 96Q451 82 507 81T580 67V160H0Z"/>
+  <path fill="#8eba71" d="M0 146Q125 94 238 102Q440 127 580 81V160H0Z"/>
+  <path fill="#efb656" d="M0 128Q181 78 376 119L580 160H0Z"/>
+  <path fill="#ffda80" d="M0 145Q141 91 327 116Q201 109 112 160H0Z"/>
+  <path fill="#378374" d="M159 160Q339 90 580 106V160Z"/>
+  <path fill="#164f50" d="M80 160Q267 111 418 160Z"/>
+  <path fill="#f5bf5e" d="M337 160Q402 117 580 112V160Z"/>
+  <path stroke="#de8841" stroke-width="3" d="M384 160Q422 131 580 114M442 160Q473 133 580 117M503 160L580 121"/>
+  <use href="#stalk" transform="translate(517 176) rotate(-9) scale(.9)"/>
+  <use href="#stalk" transform="translate(558 171) rotate(6) scale(1.22)"/>
+  <use href="#stalk" transform="translate(519 181) rotate(25) scale(.75)"/>
+  <use href="#stalk" transform="translate(565 180) rotate(35)"/>
+  <path fill="url(#mist)" d="M0 0H580V160H0Z"/>
+</svg>

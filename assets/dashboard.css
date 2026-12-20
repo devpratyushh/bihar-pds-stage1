@@ -1,0 +1,37 @@
+.stMainBlockContainer{max-width:1250px;padding-top:3.7rem;padding-bottom:3rem}
+.hero{padding:30px 34px;background:#103f45 url("data:image/svg+xml;base64,FIELD_ART") right bottom/auto 100% no-repeat;border-radius:20px}
+.eyebrow{font:600 11px/1.5 Arial;letter-spacing:2px;color:#a9e4d5}
+.mast{font:normal clamp(30px,3.3vw,47px)/1.15 Georgia,serif;letter-spacing:-1.5px;margin-top:9px;color:#fffaf0}
+.title{font:600 21px/1.25 system-ui,sans-serif;letter-spacing:-.65px;color:#153941;margin:0 0 6px}
+.sub{font:14px/1.45 Arial;color:#536674}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 4px}
+.stat{font:600 14px/1.4 Arial;color:#0d5d51;background:#dbf3e9;border-radius:15px;padding:18px 20px}
+.stat:nth-child(2){color:#354ba4;background:#e7ecff}
+.stat:nth-child(3){color:#8d390e;background:#ffe8d7}
+.stat:nth-child(4){color:#643c90;background:#f1e7fc}
+.stat b{display:block;font:600 clamp(26px,2.8vw,38px)/1.25 system-ui,sans-serif;letter-spacing:-1.3px;margin:4px 0}
+.stat small{font:13px/1.45 Arial;color:inherit}
+.st-key-navigation [role=radiogroup]{gap:5px;margin:2px 0;flex-wrap:wrap}
+.st-key-navigation label{margin:0!important;padding:8px 18px!important;border-radius:30px;color:#435e69}
+.st-key-navigation label:hover{background:#e1eee9}
+.st-key-navigation label>div:first-child{display:none}
+.st-key-navigation label p{font-weight:600;font-size:14px}
+.st-key-navigation label:has(input:checked){background:#106c60}
+.st-key-navigation label:has(input:checked) p{color:white}
+.st-key-navigation label:has(input:focus-visible){outline:2px solid #e58044}
+[data-testid=stColumn]{background:white;border-radius:16px;border:1px solid #e3e8e7!important;padding:20px!important;box-shadow:0 3px 10px #1b4b4610}
+[data-testid=stExpander] details{background:#fff;border:1px solid #dce5e2;border-radius:12px}
+.insight{padding:14px 18px;border-left:4px solid #eca03c;background:#fff3d9;color:#594324;border-radius:0 10px 10px 0;font:15px/1.5 Arial}
+a{color:#09695d!important}
+@media(max-width:1050px){.hero{background-size:auto 83%}.stat{padding:15px}.stats{gap:10px}}
+@media(max-width:860px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.stMainBlockContainer{padding:3.65rem 1rem 2rem}
+.hero{padding:21px 18px 57px;background-size:auto 69px}
+.eyebrow{font-size:10px;letter-spacing:1.15px}
+.mast{letter-spacing:-1px}
+.st-key-navigation label{padding:7px 11px!important}
+[data-testid=stColumn]{padding:14px!important}
+.stat{font-size:13px;padding:13px}
+.stat small{font-size:12px}
+}
