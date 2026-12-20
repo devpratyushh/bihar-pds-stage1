@@ -15,13 +15,15 @@ From the repository root with Python 3 and Tectonic installed, run
     tectonic computations.tex
     git diff --exit-code -- metrics.tex bars.tex
 
+The report uses Georgia on macOS and falls back to Latin Modern elsewhere. Line breaks may differ.
+
 The script checks the aggregate sample counts, reconciliation, national benchmarks, Bihar quantities, support flags and allocation comparisons. It recomputes relative gains from the two MAEs and checks that the three outcome shares sum to 100% in each group. It regenerates the grain table and chart inputs. Prose is edited manually. The committed inputs also allow direct compilation with XeLaTeX.
 
 ## Reading the evidence
 
 * The survey audit uses the linkage, totals and states files in evidence/. The final Bihar count is the sum across eligible groups. The reconciliation file retains only the before and after percentage-point gaps for 398 comparisons. The R log records the national estimates and Bihar cutoffs.
 * The supply file joins three allocation dates to survey windows. State 10 is Bihar. The source quantities in notes/nfsa.csv are tonnes. Allocated shares exclude tide-over grain. The [HCES release](https://microdata.gov.in/NADA/index.php/catalog/237) and [NSS Report 592](https://www.mospi.gov.in/sites/default/files/publication_reports/Final_Report_HCES_2023-24L.pdf) document survey design and benchmarks.
-* The chart uses worsened_pct. Q1 through Q5 are household-weighted spending fifths within state, with ties retained below the cutoff. Sector 1 is rural and 2 urban. Kish effective size is the squared sum of weights divided by the sum of squared weights.
+* Figure 1 uses worsened_pct and its 95% bootstrap limits. Q1 through Q5 are household-weighted spending fifths within state, with ties retained below the cutoff. Sector 1 is rural and 2 urban. Kish effective size is the squared sum of weights divided by the sum of squared weights.
 * Precision rows give percentile limits conditional on five fixed folds and spending boundaries. Resampling uses seed 202412 and 999 refits. District 03 has two survey areas and 850 valid draws, below the five-area and 950-draw minima. Exclude unsupported rows. District MAE reductions are in percentage points, while gain_pct is relative.
 
 ## Refit with authorized data

@@ -46,8 +46,8 @@ for i,label in enumerate(['Lowest','Second','Middle','Fourth','Highest']):
         domain=f'Q{i+1}_{sector}'
         x,y,z=[val(m+'_pct',domain) for m in ('improved','worsened','unchanged')]
         assert abs(x+y+z-100)<1e-6
-        rates.append(y)
-    bars.append(f'{i}/{rates[0]:.1f}/{rates[1]:.1f}/{label}')
+        rates.extend([y, val('worsened_pct',domain,'low'), val('worsened_pct',domain,'high')])
+    bars.append(f'{4-i}/{label}/' + '/'.join(f'{n:.1f}' for n in rates))
 Path('bars.tex').write_text(r'\def\bars{'+','.join(bars)+'}\n')
 food = rows('stage_1_2_linkage')[4]
 assert (food['level'],food['absent_households'])==('5','708')
