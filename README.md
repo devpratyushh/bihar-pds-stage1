@@ -6,9 +6,9 @@
 
 [Combined PDF source](report.tex) · [Table source](computations.tex) · [Estimates and intervals](evidence/stage_1_precision.csv)
 
-## Interactive dashboard
+## Interactive research supplement
 
-![Bihar cereal consumption dashboard showing prediction errors and uncertainty](dashboard.png)
+![Supplementary figures showing prediction errors and uncertainty](dashboard.png)
 
 Use Python 3.12 from the repository root. Only the committed aggregates in [evidence](evidence/) and the R benchmark log are needed. The app never opens the private register.
 
@@ -26,7 +26,7 @@ Open [the local dashboard](http://localhost:8501) while the server is running. O
 | Survey checks | Inspect coverage, grain reconciliation and independently reproduced benchmarks. |
 | States & PDS | Select one of 36 states or union territories. Compare grain quantities, reported rice shares and allocations. |
 
-The dashboard displays precomputed weighted estimates. Filters do not rerun the bootstrap. Blank shares indicate missing or undefined values. The reference dates in the allocation CSV are snapshots, not monthly delivery dates.
+The supplement displays precomputed weighted estimates. Filters do not rerun the bootstrap. Blank shares indicate missing or undefined values. The reference dates in the allocation CSV are snapshots, not monthly delivery dates.
 
 ## Recompile and verify
 

@@ -1,5 +1,4 @@
-"""Read-only Stage 1 dashboard. All inputs are published aggregates."""
-from base64 import b64encode
+"""Interactive supplement to the Stage 1 report. All inputs are published aggregates."""
 from pathlib import Path
 
 import pandas as pd
@@ -8,8 +7,8 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/devpratyushh/bihar-pds-stage1"
-INK, LIGHT = "#203e4a", "#e8efef"
-TEAL, BLUE, ORANGE, PURPLE = "#088776", "#5267d7", "#e67534", "#9251c4"
+INK, LIGHT = "#263845", "#e3e8eb"
+BLUE, RUST, SLATE = "#246484", "#a45632", "#96a8b3"
 STATES = dict(zip([*range(1, 26), *range(27, 38)], (
     "Jammu and Kashmir|Himachal Pradesh|Punjab|Chandigarh|Uttarakhand|Haryana|Delhi|"
     "Rajasthan|Uttar Pradesh|Bihar|Sikkim|Arunachal Pradesh|Nagaland|Manipur|Mizoram|"
@@ -18,18 +17,17 @@ STATES = dict(zip([*range(1, 26), *range(27, 38)], (
     "Karnataka|Goa|Lakshadweep|Kerala|Tamil Nadu|Puducherry|Andaman and Nicobar Islands|"
     "Telangana|Ladakh").split("|"), strict=True))
 FIFTHS = ["Lowest", "Second", "Middle", "Fourth", "Highest"]
-st.set_page_config(page_title="Cereal consumption · Stage 1", layout="wide")
-art = b64encode((ROOT / "assets/fields.svg").read_bytes()).decode("ascii")
-styles = (ROOT / "assets/dashboard.css").read_text()
-st.html("<style>" + styles.replace("FIELD_ART", art) + "</style>")
+st.set_page_config(page_title="Predicting household cereal shares in Bihar · Supplement", layout="wide")
+st.html(ROOT / "assets/dashboard.css")
 
 
 def read(name):
     return pd.read_csv(ROOT / "evidence" / (name + ".csv"))
 
 
-def title(text, note=""):
-    st.html(f'<div class="title">{text}</div><div class="sub">{note}</div>')
+def title(text, note="", figure=""):
+    number = f'<div class="fig">Figure {figure}</div>' if figure else ""
+    st.html(f'{number}<div class="title">{text}</div><div class="sub">{note}</div>')
 
 
 def stats(*items):
@@ -39,11 +37,11 @@ def stats(*items):
 
 
 def draw(fig, height=310):
-    fig.update_layout(template="simple_white", plot_bgcolor="white", paper_bgcolor="rgba(0,0,0,0)", barcornerradius=4, height=height, margin=dict(l=5,r=16,t=12,b=8),
+    fig.update_layout(template="simple_white", plot_bgcolor="white", paper_bgcolor="rgba(0,0,0,0)", barcornerradius=0, height=height, margin=dict(l=5,r=16,t=12,b=8),
                       font=dict(family="Arial", color=INK, size=13),
                       hoverlabel=dict(bgcolor="white", font_color=INK),
                       legend=dict(orientation="h", y=-.13, x=0, itemclick=False, itemdoubleclick=False),
-                      bargap=.36, bargroupgap=.12, dragmode=False)
+                      bargap=.42, bargroupgap=.12, dragmode=False)
     fig.update_xaxes(showgrid=True, gridcolor=LIGHT, showline=False, ticks="", fixedrange=True,
                      zeroline=True, zerolinecolor="#869aa5", automargin=True)
     fig.update_yaxes(showline=False, ticks="", ticklabelstandoff=7, fixedrange=True, automargin=True,
@@ -53,10 +51,10 @@ def draw(fig, height=310):
 
 def bars(labels, series, unit="", decimals=1):
     fig = go.Figure()
-    colors = {"State": BLUE, "District": ORANGE, "Reported": TEAL,
-              "Allocated": PURPLE, "Missing": ORANGE, "Kilograms": BLUE}
+    colors = {"State": RUST, "District": BLUE, "Reported": BLUE,
+              "Allocated": RUST, "Missing": SLATE, "Kilograms": BLUE}
     for name, values in series.items():
-        color = colors.get(name, TEAL)
+        color = colors.get(name, BLUE)
         fmt = "%{x:." + str(decimals) + "f}" + unit
         fig.add_bar(x=values, y=list(labels), name=name, orientation="h", marker_color=color,
                     texttemplate=fmt, textposition="outside",
@@ -67,12 +65,12 @@ def bars(labels, series, unit="", decimals=1):
     return fig
 
 
-def interval(df, labels, unit="%", color=TEAL):
+def interval(df, labels, unit="%", color=BLUE):
     fig = go.Figure()
     fig.add_scatter(x=df.estimate, y=labels.loc[df.index], mode="markers",
-                    marker=dict(color=color, size=12, line=dict(color="white",width=1.5)),
+                    marker=dict(color=color, size=10, line=dict(color="white",width=1.5)),
                     error_x=dict(type="data", symmetric=False, array=df.high-df.estimate,
-                                 arrayminus=df.estimate-df.low, color=color, width=4, thickness=2.1),
+                                 arrayminus=df.estimate-df.low, color=color, width=4, thickness=1.5),
                     customdata=df[["low","high","n"]],
                     hovertemplate=("%{y}<br>%{x:.2f}"+unit+"<br>95% interval · %{customdata[0]:.2f} to "
                                    "%{customdata[1]:.2f}"+unit+"<br>n = %{customdata[2]:,.0f}<extra></extra>"))
@@ -106,7 +104,7 @@ def fold_diagram():
         fold = st.radio("Test round", [1,2,3,4,5], horizontal=True)
         cells = []
         for i, letter in enumerate("ABCDE",1):
-            bg, fg, role = (PURPLE, "white", "Test") if i == fold else ("#dcf1e9", INK, "Train")
+            bg, fg, role = (RUST, "white", "Test") if i == fold else (LIGHT, INK, "Train")
             cells.append(f'<div style="background:{bg};color:{fg};padding:12px 0;text-align:center">'
                          f'<b>{letter}</b><br>{role}</div>')
         st.html('<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px">'
@@ -119,21 +117,24 @@ def findings():
     a, b, gain = [P[P.metric.eq(m)].set_index("domain") for m in
                   ("uniform_mae_pp","district_mae_pp","gain_pct")]
     g = gain.loc["overall"]
-    stats(("Lower prediction error",f"{g.estimate:.2f}%",f"95% interval · {g.low:.2f}–{g.high:.2f}%"),
-          ("State average",f"{a.at['overall','estimate']:.3f}","Mean absolute error · pp"),
-          ("District average",f"{b.at['overall','estimate']:.3f}","Mean absolute error · pp"),
-          ("Bihar households",f"{g.n:,.0f}",f"{g.psus:.0f} survey areas · 5 folds"))
-    left, right = st.columns(2, gap="small")
+    st.html(f"""
+    <div class="abstract">For {g.n:,.0f} Bihar households, district averages reduced mean absolute error
+    by <strong>{g.estimate:.2f}%</strong> compared with the state average
+    (95% interval {g.low:.2f}–{g.high:.2f}%). Rice and wheat drove the gain.</div>
+    """)
+    left, right = st.columns(2, gap="large")
     labels = pd.Series(["Rice","Wheat","Coarse grains","Overall"],index=gain.index)
     with left:
-        title("Prediction error", "Mean absolute error in percentage points (pp). Lower is better.")
+        title("Prediction error by grain", "Mean absolute error in percentage points.", "S1a")
         draw(bars(labels, {"State":a.estimate,"District":b.estimate}, decimals=3),330)
     with right:
-        title("Reduction in error", "Relative gain and 95% intervals from 999 bootstrap samples.")
+        title("Relative reduction in error", "Estimates and 95% bootstrap intervals.", "S1b")
         draw(interval(gain,labels),282)
-        st.caption("The coarse-grain interval crosses zero.")
-    st.html('<div class="insight"><strong>Rice and wheat drove the gain.</strong> '
-            'Better predictions alone cannot establish a welfare benefit.</div>')
+        st.caption("The interval for coarse grains includes zero.")
+    st.html(f"""<div class="footnote"><em>Notes.</em> Each of {g.psus:,.0f} survey areas was held out once
+    in five rounds of prediction. The overall estimate weights the three grains equally.
+    Intervals use 999 bootstrap samples. Prediction gains alone cannot establish welfare effects.
+    <a href="{REPO}/blob/main/evidence/stage_1_precision.csv">Source estimates</a></div>""")
     fold_diagram()
     evidence(P[P.metric.isin(["uniform_mae_pp","district_mae_pp","gain_pct"])],"grain_errors",["stage_1_precision"])
 
@@ -142,17 +143,17 @@ def households():
     df = P[P.domain.str.startswith("Q")].copy()
     df["sector"] = df.domain.str.split("_").str[1].str.title()
     df["fifth"] = df.domain.str[1].astype(int)
-    title("Who was harder to predict?", "Bihar · Spending fifths use monthly expenditure per person.")
+    title("Household outcomes by spending fifth", "Bihar households ranked by monthly spending per person.", "S2")
     outcome = st.radio("Outcome", ["Larger error","Smaller error","Unchanged"], horizontal=True,
                        label_visibility="collapsed")
     metric = {"Larger error":"worsened_pct","Smaller error":"improved_pct","Unchanged":"unchanged_pct"}[outcome]
     sel = df[df.metric.eq(metric)]
-    for col, sector in zip(st.columns(2,gap="small"), ["Rural","Urban"]):
+    for col, sector in zip(st.columns(2,gap="large"), ["Rural","Urban"]):
         part = sel[sel.sector.eq(sector)]
         with col:
             title(sector, f"{part.n.sum():,} households")
             fig = interval(part, pd.Series(FIFTHS,index=part.index),
-                           color=BLUE if sector == "Rural" else PURPLE)
+                           color=BLUE if sector == "Rural" else RUST)
             fig.update_xaxes(range=[-1, max(20,sel.high.max()+5)])
             draw(fig,270)
     st.caption("Weighted share of households · 95% intervals. Changes within ±0.1 pp count as unchanged.")
@@ -169,7 +170,7 @@ def districts():
     stats(("Districts",len(df),f"{len(valid)} reported · {len(df)-len(valid)} withheld"),("Lower error",sum(valid.low>0),"Interval above zero"),
           ("Inconclusive",sum((valid.low<=0)&(valid.high>=0)),"Interval includes zero"),
           ("Higher error",sum(valid.high<0),"Interval below zero"))
-    title("Where did district averages help?", "State error minus district error · Positive values favour district averages.")
+    title("Prediction gains by district", "State error minus district error in percentage points. Positive values favour district averages.", "S3")
     choice = st.radio("Show",["Largest 10","Smallest 10","All supported"],horizontal=True)
     view = {"Largest 10":valid.head(10),"Smallest 10":valid.tail(10),"All supported":valid}[choice]
     draw(interval(view, "District "+view.code," pp"), 28*len(view)+65)
@@ -186,9 +187,9 @@ def survey():
     stats(("Registered", f"{n:,}","India · 15 files"),("Food records",f"{obs:,}",f"{n-obs:,} missing"),
           ("Positive cereal intake",f"{pos:,}",f"{obs-pos:,} observed zeros"),
           ("Groups supported",f"{G.supported.sum()} / {len(G)}","Spending fifth × sector"))
-    a,b=st.columns(2,gap="small")
+    a,b=st.columns(2,gap="large")
     with a:
-        title("Cereal reconciliation","Group comparisons matching the survey subtotal.")
+        title("Cereal reconciliation","Group comparisons matching the survey subtotal.", "S4")
         counts = rec[["old_gap_pp","gap_pp"]].eq(0).sum()
         draw(bars(["Before","After"],{"Matches":counts},decimals=0),182)
         st.caption("Removing duplicate coarse grains resolved 22 discrepancies. Bihar was unchanged.")
@@ -200,7 +201,7 @@ def survey():
                                    "Estimate":[f"{v:,.2f}" for v in vals],"Published":["4,122","6,996","9.35","8.02"]}),
                      hide_index=True,width="stretch")
         st.caption("Spending and cereal intake match at publication precision.")
-    title("Missing food records", "Ten states with the most missing records · unweighted counts")
+    title("Missing food records", "Ten states with the most missing records · unweighted counts", "S5")
     missing = S.assign(missing=S.n-S.observed).nlargest(10,"missing")
     draw(bars(missing.region,{"Missing":missing.missing},decimals=0),335)
     with st.expander("Which spending groups lacked support?"):
@@ -222,13 +223,13 @@ def states():
           ("Public distribution",f"{r.pds:.2f} kg","Free and paid PDS grain"),
           ("Other sources",f"{r.non_pds:.2f} kg","Includes home production"),
           ("Food records",f"{r.observed:,}",f"{r.n:,} registered"))
-    a,b = st.columns(2,gap="small")
+    a,b = st.columns(2,gap="large")
     with a:
-        title("Cereal mix","Survey-weighted kg per household · 30 days")
+        title("Cereal mix","Survey-weighted kg per household over 30 days.", "S6a")
         draw(bars(["Rice","Wheat","Coarse grains","Other cereals"],
                   {"Kilograms":[r.rice,r.wheat,r.coarse,r.other_cereal]},decimals=2),245)
     with b:
-        title("Rice share of PDS grain", "Survey windows and corresponding allocation snapshots")
+        title("Rice share of PDS grain", "Survey windows and corresponding allocation snapshots.", "S6b")
         supply = read("stage_1_supply").query("state == @state").sort_values("as_of").copy()
         supply["window"] = ["Aug–Nov 2023","Dec 23–Mar 24","Apr–Aug 2024"]
         series = {"Reported":supply.reported_pds_rice_pct,"Allocated":supply.allocated_rice_pct}
@@ -240,22 +241,28 @@ def states():
         if any(v.isna().any() for v in series.values()):
             st.caption("Blank shares are unavailable. A zero allocation total has no rice share.")
     st.caption("Allocations describe planned supply. They cannot confirm delivery or leakage.")
-    title("Compare states and union territories")
+    title("State and union territory comparison", figure="S7")
     fields = {"Coarse grain share (%)":"coarse_pct","Cereal intake (kg)":"total","PDS intake (kg)":"pds"}
     key = st.radio("Measure",list(fields),horizontal=True,label_visibility="collapsed")
     field = fields[key]
     ranked = S.sort_values(field,ascending=False)
     shown = ranked if st.checkbox("Show all 36") else ranked[ranked.index.isin(ranked.head(8).index) | ranked.state.eq(state)]
     fig = bars(shown.region.replace({"Dadra and Nagar Haveli and Daman and Diu":"DNH and DD","Andaman and Nicobar Islands":"A&N Islands"}),{key:shown[field]},"%" if field=="coarse_pct" else "",2)
-    fig.update_traces(marker_color=[TEAL if v==state else "#a6b9ea" for v in shown.state])
+    fig.update_traces(marker_color=[BLUE if v==state else SLATE for v in shown.state])
     draw(fig, len(shown)*30+60)
-    st.caption(f"Teal · {STATES[state]}   /   Blue · other regions")
+    st.caption(f"Blue · {STATES[state]}   /   Grey · other regions")
     evidence(supply,"allocation_windows",["stage_1_supply","stage_1_states"])
     st.download_button("Download all state averages",S.to_csv(index=False),"states.csv","text/csv")
 
 
-st.html('<div class="hero"><div class="eyebrow">IIT BOMBAY &nbsp; / &nbsp; STAGE 1 &nbsp; · &nbsp; HCES 2023–24</div>'
-        '<div class="mast">Cereal consumption in Bihar</div></div>')
+st.html(f"""
+<header>
+<div class="paperline"><span>Stage 1 &nbsp; / &nbsp; Research supplement</span>
+<a href="{REPO}/blob/main/report.pdf">Read the report (PDF)</a></div>
+<div role="heading" aria-level="1" class="paper-title">Predicting household cereal shares in Bihar</div>
+<div class="byline">Pratyush Mishra, IIT Bombay &nbsp; · &nbsp; Household Consumption Expenditure Survey, 2023–24</div>
+</header>
+""")
 pages = {"Findings":findings, "Households":households, "Districts":districts,
          "Survey checks":survey, "States & PDS":states}
 page = st.radio("Explore",list(pages),key="navigation",horizontal=True,label_visibility="collapsed")
