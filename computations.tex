@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=15mm]{geometry}
+\usepackage{lmodern,array,booktabs,xcolor,hyperref}
+\hypersetup{hidelinks}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{006E66}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\entry}[3]{\textbf{\color{sea}#1}& #2 & #3\\\midrule}
+\begin{document}
+\color{ink}\raggedright
+\textbf{BIHAR \quad / \quad PUBLIC DISTRIBUTION SYSTEM \hfill STAGE 1 \quad 2023--24}\par
+{\color{sea}\rule{\linewidth}{1pt}}\par\bigskip
+{\LARGE\bfseries Stage 1 computations and findings}\par\medskip
+District averages reduced prediction error by \textbf{\color{sea}9.36\%} overall. The gains came mainly from rice and wheat, and some households had larger errors.\par\bigskip
+\small
+\setlength{\tabcolsep}{4pt}
+\setlength{\aboverulesep}{4pt}
+\setlength{\belowrulesep}{4pt}
+\begin{tabular}{@{}L{32mm}L{74mm}L{67mm}@{}}
+\toprule
+\textbf{Computation} & \textbf{Method and result} & \textbf{What it established}\\\midrule
+\entry{Survey linkage}{Linked 15 files covering 261,953 households. Of 261,245 with food records, 256,277 reported positive cereal quantities.}{The 708 missing food records were distinct from the 4,968 observed households with no positive quantity.}
+\entry{Cereal totals}{Compared grain sums with survey item 129. Removing duplicate coarse grains reduced group discrepancies from 22 to 0 across 398 comparisons.}{The corrected quantities reconciled with the survey subtotal. Bihar's estimates stayed the same.}
+\entry{Weights and spending}{Used MLT/100 weights. Converted weekly and annual spending to 30 days, excluded imputed rent and divided by visit-specific household size.}{Independent R estimates matched national monthly spending per person after rounding. Rural Rs.~4,121.78, urban Rs.~6,996.25.}
+\entry{Consumption benchmarks}{Reconstructed 30-day cereal intake per person. Rural 9.35 kg, urban 8.02 kg, down from 9.61 and 8.05 kg in 2022--23.}{Both 2023--24 estimates matched NSS Report 592. The comparison tracks national averages across surveys.}
+\entry{State baselines}{Calculated weighted means for 36 states and union territories. Bihar averaged 51.19 kg per household in 30 days.}{The Public Distribution System (PDS) supplied 15.43 kg on average. Other sources supplied 35.76 kg.}
+\entry{Spending groups}{Split households into weighted spending fifths, then by rural or urban location. All 10 Bihar groups and 354 of 360 nationally passed.}{Each passing group had at least 30 households, five survey areas and a weight-adjusted sample size of 20.}
+\entry{Prediction test}{Held out five folds in turn across 959 survey areas and 17,185 Bihar households. Mean absolute error fell from 4.306 to 3.903 percentage points (pp).}{District means cut error by 0.403 pp. Dividing the drop by statewide error gives the 9.36\% relative gain.}
+\entry{Grain shares}{Relative error fell 9.63\% for rice, 9.46\% for wheat and 3.88\% for coarse grains.}{Only the coarse-grain 95\% interval included zero ($-3.54$\% to 10.75\%).}
+\entry{Uncertainty}{Refitted both models in 999 stratified bootstrap samples. The overall 95\% interval for the gain was 3.52--11.30\%.}{The overall gain stayed above zero across the interval. District 03 had only two areas and 850 valid draws, so its estimate was withheld.}
+\entry{Household errors}{Classified changes within 0.1 pp as ties. Across the ten groups, 32.05--48.90\% had larger errors with district means.}{In the highest rural spending fifth, 48.9\% worsened, 48.1\% improved and 3.0\% tied.}
+\entry{Allocation check}{Matched 108 state-periods. Bihar's reported PDS rice shares were 80.79\%, 80.43\% and 79.41\% against about 80\% allocated.}{The reported mix closely tracked allocations. Monthly deliveries and leakage remain unverified.}
+\textbf{\color{sea}Other states}& Screened for coarse grains above 10\% of cereal quantity. Bihar's share was 0.24\%. & Karnataka (19.02\%), Gujarat (11.98\%) and Rajasthan (10.40\%) need separate basket checks.\\\bottomrule
+\end{tabular}\par
+\vfill
+\textbf{Scope.} Prediction accuracy alone cannot establish nutrition or welfare effects of changing PDS baskets.\par\medskip
+\small MoSPI, HCES 2023--24 and DFPD Foodgrain Bulletins \hfill
+\href{https://github.com/devpratyushh/bihar-pds-stage1/blob/main/stage_1.md}{\textbf{\color{sea}Full Stage 1 notes and evidence on GitHub}}
+\end{document}

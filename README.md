@@ -1,6 +1,10 @@
 # Bihar cereal mix · Stage 1
 
-[Read the one-page walkthrough](report.pdf) · [Edit the narrative](report.tex) · [Inspect the estimates and intervals](evidence/stage_1_precision.csv)
+[Read the one-page walkthrough](report.pdf)  
+[Stage 1 computations and what they established (one-page PDF)](computations.pdf)  
+[Full Stage 1 notes and supporting evidence](stage_1.md)
+
+[Walkthrough source](report.tex) · [Table source](computations.tex) · [Estimates and intervals](evidence/stage_1_precision.csv)
 
 ## Recompile and verify
 
@@ -8,6 +12,7 @@ From the repository root with Python 3 and Tectonic installed, run
 
     python3 verify.py
     tectonic report.tex
+    tectonic computations.tex
     git diff --exit-code -- metrics.tex bars.tex
 
 The script checks the aggregate sample counts, reconciliation, national benchmarks, Bihar quantities, support flags and allocation comparisons. It recomputes relative gains from the two MAEs and checks that the three outcome shares sum to 100% in each group. It regenerates the grain table and chart inputs. Prose is edited manually. The committed inputs also allow direct compilation with XeLaTeX.
