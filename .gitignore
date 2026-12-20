@@ -1,0 +1,7 @@
+data/
+outputs/
+__pycache__/
+*.aux
+*.log
+!evidence/stage_1_R.log
+*.out
