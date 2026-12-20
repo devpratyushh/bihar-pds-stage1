@@ -10,59 +10,30 @@
 \newcommand{\heading}[2]{\par\bigskip{\large\bfseries\textcolor{sea}{#1}\quad #2}\par\smallskip}
 \usepackage{booktabs,hyperref}
 \hypersetup{hidelinks}
-\newcommand{\topline}[2]{{\bfseries PDS RESEARCH \quad / \quad STAGE 1 \hfill #1 \quad #2/2}\par
-{\color{sea}\rule{\linewidth}{1pt}}\par\bigskip}
-\newcommand{\footline}{\vfill{\color{ink!35}\rule{\linewidth}{.6pt}}\par
-{\footnotesize Pratyush Mishra \quad / \quad RuDRA Lab, IIT Bombay \hfill
-\href{https://github.com/devpratyushh/bihar-pds-stage1}{\textcolor{sea}{GitHub: devpratyushh/bihar-pds-stage1}}\par}}
+
 \begin{document}
 \color{ink}\raggedright
-\topline{SURVEY VALIDATION}{1}
-{\fontsize{23}{27}\selectfont\bfseries Can districts predict Bihar's cereal mix?\par}
-\medskip
-{\large Using district averages reduced prediction error by \textbf{\color{sea}9.36\%} compared with using Bihar's statewide average. We first checked whether the survey measured spending and cereal quantities consistently.\par}
-\heading{01}{Which households enter the analysis?}
-India's 2023--24 Household Consumption Expenditure Survey covered 261,953 households. We linked 15 survey files by household identifier and kept the 708 missing food records separate from the 4,968 observed records with no positive cereal quantity.\par\medskip
-\pgfkeys{/pgf/number format/fixed,/pgf/number format/1000 sep={,}}
-\begin{tikzpicture}[x=1cm,y=1cm]
-\foreach \x/\label/\india/\bihar in {0/Registered/261953/17255,5.8/Food record/261245/17246,11.6/Positive cereal total/256277/17185}{
-\fill[sea!7] (\x,0) rectangle +(5,2);
-\node at (\x+2.5,1.58){\bfseries\label};
-\node at (\x+2.5,1){India \quad \pgfmathprintnumber{\india}};
-\node[sea] at (\x+2.5,.4){\bfseries Bihar \quad \pgfmathprintnumber{\bihar}};}
-\foreach \x in {5,10.8}{\draw[->,thick,sea] (\x+.1,1)--+(.6,0);}
-\end{tikzpicture}\par
-{\small Figure 1. State averages include observed zeros. Household shares require a positive denominator and complete inputs, leaving 17,185 Bihar households for prediction.}\par
-\heading{02}{Do the reconstructed measures match published totals?}
-We converted Level 14 spending to monthly amounts, excluded imputed rent and divided each questionnaire total by its visit's household size. An independent R calculation reproduced both national benchmarks at published precision.\par\medskip
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
-&\multicolumn{2}{c}{Rural}&\multicolumn{2}{c}{Urban}\\
-Monthly amount per person & Estimate & Published & Estimate & Published\\\midrule
-Consumption spending (Rs.) & 4,121.78 & 4,122 & 6,996.25 & 6,996\\
-Cereals (kg) & 9.35 & 9.35 & 8.02 & 8.02\\\bottomrule
-\end{tabular*}\par\medskip
-A separate check found that counting coarse grains twice changed 22 of 398 group comparisons. Removing the duplicate quantities brought all 398 into agreement with the cereal subtotal. Bihar's results were unchanged.\par
-\heading{03}{How much grain came through the public distribution system?}
-Bihar households averaged \textbf{51.19 kg} of cereals in 30 days, including \textbf{15.43 kg} from the Public Distribution System (PDS) and 35.76 kg from other sources. Rice accounted for 80.79\%, 80.43\% and 79.41\% of reported PDS grain in August--November 2023, December 2023--March 2024 and April--August 2024, respectively. Each allocation snapshot specified about 80\% rice. This agreement describes the grain mix. Actual monthly deliveries remain unverified.\par\bigskip
-\textbf{\color{sea}Coverage across India.} We compiled baselines for 36 states and union territories and matched 108 allocation snapshots. Of 360 spending and sector groups, 354 met all three thresholds: 30 households, five survey areas and an effective sample of 20 after accounting for unequal weights.\par\bigskip
-{\small\color{muted}Sources: MoSPI, HCES 2023--24 and NSS Report 592, Table 3.7. DFPD Foodgrain Bulletins, p.~25, August and December 2023 and May 2024. Estimates use survey weights (MLT/100).}
-\footline\newpage
-\topline{BIHAR PREDICTION TEST}{2}
-{\fontsize{22}{26}\selectfont\bfseries Where did district averages help?\par}
-\medskip
-We divided 959 survey areas into five folds. Each time, we used four folds to predict the fifth, substituting the state average for districts absent from training. Both predictions used survey-weighted mean shares of rice, wheat and coarse grains in total cereal consumption.\par
-\heading{04}{Rice and wheat account for most of the gain}
-Mean absolute error (MAE) measures how far predicted shares fall from reported shares in percentage points (pp). Overall MAE averages the three grain errors. Gain is the decline in MAE divided by statewide MAE.\par\medskip
+{\bfseries BIHAR \quad / \quad PUBLIC DISTRIBUTION SYSTEM \hfill STAGE 1 \quad 2023--24}\par
+{\color{sea}\rule{\linewidth}{1pt}}\par\bigskip
+{\fontsize{22}{26}\selectfont\bfseries Predicting Bihar's cereal mix by district\par}
+\bigskip
+\colorbox{sea!7}{\parbox{\dimexpr\linewidth-2\fboxsep}{\medskip
+\begin{minipage}{.26\linewidth}\centering\color{sea}\fontsize{27}{31}\selectfont\bfseries 9.36\%\end{minipage}%
+\begin{minipage}{.71\linewidth}\large District averages reduced prediction error from \textbf{4.306 to 3.903 percentage points} compared with the statewide average.\end{minipage}\par\medskip}}\par
+\bigskip
+We tested both methods on \textbf{17,185 households} across 959 survey areas. In each of five rounds, we held out one group of areas and predicted its households' grain shares using the other four groups.\par
+\heading{01}{Which grains drove the improvement?}
+Mean absolute error (MAE) measures the average distance between predicted and reported shares in percentage points (pp). Gain measures the percentage drop in MAE.\par\medskip
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
 Grain & State MAE (pp) & District MAE (pp) & Gain & 95\% interval for gain\\\midrule
 \input metrics.tex 
 \bottomrule
 \end{tabular*}\par\medskip
-The absolute drop was \textbf{0.403 pp}. The overall interval stays above zero. For coarse grains the interval spans zero, so the data also allow for worse predictions.\par
-\heading{05}{Who was harder to predict?}
-We split Bihar households into five weighted groups by monthly spending per person before separating rural and urban households. All ten groups passed the sample checks.\par\medskip
+
+Rice and wheat drove the gain. The coarse-grain interval crosses zero, so the evidence is inconclusive. Intervals use 999 bootstrap samples of survey areas.\par
+\heading{02}{How often did district predictions get worse?}
+Share of households whose error rose by more than 0.1 pp, grouped by monthly spending per person from lowest to highest fifth.\par\medskip
 \input{bars.tex}
 \begin{tikzpicture}[x=2.98cm,y=.085cm,font=\small]
 \foreach \y in {0,10,...,50}{
@@ -76,9 +47,13 @@ We split Bihar households into five weighted groups by monthly spending per pers
 \node[below] at (\x,0){\lab};}
 \node[anchor=west] at (-.54,59){\textcolor{ink}{\rule{9pt}{9pt}} Rural\qquad\textcolor{rust}{\rule{9pt}{9pt}} Urban};
 \end{tikzpicture}\par\smallskip
-{\small Figure 2. Percentage of households whose MAE rose by more than 0.1 pp under district prediction. Spending increases from left to right. Changes within 0.1 pp count as ties.}\par\medskip
-In the highest rural spending group, 48.9\% had larger errors, 48.1\% smaller errors and 3.0\% tied. A better average prediction can therefore conceal losses in accuracy for nearly half a group.\par\medskip
-\textbf{\color{sea}What this establishes.} District averages predict observed consumption more accurately overall. Transfers may already shape that consumption. A change in nutrition or welfare from replacing the PDS basket would require separate evidence.\par\bigskip
-{\small\color{muted}Uncertainty. We refitted both models in 999 stratified bootstrap samples of survey areas. Percentile intervals hold folds, spending cutoffs and three singleton strata fixed. The repository includes group intervals, sample sizes and district support checks.}
-\footline
+
+In the highest rural spending group, errors rose for \textbf{48.9\%} of households. The average gain tells us about prediction accuracy. It cannot establish whether changing PDS baskets would improve nutrition or welfare.\par
+\heading{03}{How did the survey checks perform?}
+Of 261,953 households nationwide, 261,245 had food records. Removing duplicate coarse-grain quantities resolved all 22 discrepancies across 398 comparisons. Monthly spending per person matched published averages after rounding (Rs.~4,122 rural and Rs.~6,996 urban).\par
+\vfill
+{\color{ink!35}\rule{\linewidth}{.6pt}}\par
+{\small\color{muted}Source: MoSPI, Household Consumption Expenditure Survey 2023--24. Survey-weighted estimates.\\[5pt]
+Pratyush Mishra \quad / \quad IIT Bombay \hfill
+\href{https://github.com/devpratyushh/bihar-pds-stage1}{\textcolor{sea}{\bfseries github.com/devpratyushh/bihar-pds-stage1}}\par}
 \end{document}

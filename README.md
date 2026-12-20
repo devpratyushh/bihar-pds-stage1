@@ -1,6 +1,6 @@
 # Bihar cereal mix · Stage 1
 
-[Read the two-page walkthrough](report.pdf) · [Edit the narrative](report.tex) · [Inspect the estimates and intervals](evidence/stage_1_precision.csv)
+[Read the one-page walkthrough](report.pdf) · [Edit the narrative](report.tex) · [Inspect the estimates and intervals](evidence/stage_1_precision.csv)
 
 ## Recompile and verify
 
@@ -14,9 +14,9 @@ The script checks the aggregate sample counts, reconciliation, national benchmar
 
 ## Reading the evidence
 
-* Figure 1 uses the linkage, totals and states files in evidence/. The final Bihar count is the sum across eligible groups. The reconciliation file retains only the before and after percentage-point gaps for 398 comparisons. The R log records the national estimates and Bihar cutoffs.
+* The survey audit uses the linkage, totals and states files in evidence/. The final Bihar count is the sum across eligible groups. The reconciliation file retains only the before and after percentage-point gaps for 398 comparisons. The R log records the national estimates and Bihar cutoffs.
 * The supply file joins three allocation dates to survey windows. State 10 is Bihar. The source quantities in notes/nfsa.csv are tonnes. Allocated shares exclude tide-over grain. The [HCES release](https://microdata.gov.in/NADA/index.php/catalog/237) and [NSS Report 592](https://www.mospi.gov.in/sites/default/files/publication_reports/Final_Report_HCES_2023-24L.pdf) document survey design and benchmarks.
-* Figure 2 uses worsened_pct. Q1 through Q5 are household-weighted spending fifths within state, with ties retained below the cutoff. Sector 1 is rural and 2 urban. Kish effective size is the squared sum of weights divided by the sum of squared weights.
+* The chart uses worsened_pct. Q1 through Q5 are household-weighted spending fifths within state, with ties retained below the cutoff. Sector 1 is rural and 2 urban. Kish effective size is the squared sum of weights divided by the sum of squared weights.
 * Precision rows give percentile limits conditional on five fixed folds and spending boundaries. Resampling uses seed 202412 and 999 refits. District 03 has two survey areas and 850 valid draws, below the five-area and 950-draw minima. Exclude unsupported rows. District MAE reductions are in percentage points, while gain_pct is relative.
 
 ## Refit with authorized data
@@ -31,4 +31,4 @@ The report rebuild uses saved aggregates. To independently refit the prediction 
     Rscript code/stage_1_check.R
     diff -u evidence/stage_1_precision.csv outputs/tables/stage_1_precision.csv
 
-The archived group table checks the reconstructed tie rule. Compare numeric precision if runtime versions affect final decimal places. The original linkage and reconciliation audits are supplied as aggregate evidence. Keep survey files and the rebuilt register private. Confirm applicant terms before wider distribution.
+The archived group table checks the reconstructed tie rule. Compare numeric precision if runtime versions affect final decimal places. The original linkage and reconciliation audits are supplied as aggregate evidence. Keep survey files and the rebuilt register private. The repository contains aggregate evidence only. Access to unit records is governed by the survey provider.
