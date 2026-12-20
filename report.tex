@@ -31,8 +31,7 @@
 \medskip
 {\small\itshape Household Consumption Expenditure Survey, 2023--24\par}
 \bigskip
-How much does a household's district tell us about its mix of cereals?\par\medskip
-We predicted grain shares for 17,185 households using averages from other survey areas. District averages reduced mean absolute error by \textbf{9.36\%} relative to the Bihar average. Rice and wheat accounted for nearly all the gain.\par
+\textbf{Conclusion.} Across 17,185 Bihar households, district averages predicted cereal shares with \textbf{9.36\% less error} than the statewide average. Rice and wheat drove nearly all the gain. Even so, predictions were less accurate for roughly one-third to one-half of households in each spending and sector group.\par
 \vfill
 \captionline{Table 1}{Prediction error by grain}
 {\small
@@ -87,11 +86,30 @@ We divided each grain's weight by the total weight of cereals consumed over 30 d
 \step{2}{Coverage}{Checked 15 survey files. Kept missing food records separate from reported zeros.}{Of 261,953 households, 708 lacked food records.}{\link{evidence/stage_1_2_linkage.csv}{Linkage counts}}
 \step{3}{Quantities}{Removed double counting of coarse grains and checked sums against item 129.}{Discrepancies fell from 22 to zero across 398 groups. Bihar was unchanged.}{\link{evidence/reconciliation.csv}{Before and after}}
 \step{4}{Spending}{Converted spending to monthly amounts per person. Formed five weighted groups per state.}{National means matched published values of Rs.~4,122 rural and Rs.~6,996 urban.}{\link{code/stage_1_check.R}{R check}\quad\link{evidence/stage_1_cuts.csv}{Group thresholds}}
-\step{5}{Prediction}{Split 959 survey areas into five groups. Used four to predict the fifth, rotating through all five.}{District averages reduced error by 9.36\% (95\% interval 3.52--11.30\%).}{\link{code/stage_1.py}{Python model}\quad\link{evidence/stage_1_precision.csv}{Results}}
+\step{5}{Prediction}{Compared state and district averages on the same 959 survey areas (Figure 2).}{District averages reduced error by 9.36\% (95\% interval 3.52--11.30\%).}{\link{code/stage_1.py}{Python model}\quad\link{evidence/stage_1_precision.csv}{Results}}
 \step{6}{Allocation}{Compared PDS rice shares with three Bihar allocation records.}{Rice accounted for 79.41--80.79\% of reported PDS grain and 80\% of allocations.}{\link{code/stage_1_supply.py}{Python script}\quad\link{evidence/stage_1_supply.csv}{Allocation data}}
 \rule{\linewidth}{.75pt}\par}
 \vfill
-\textit{Uncertainty.} We resampled survey areas within strata 999 times, recomputing both weighted averages in each draw. Spending thresholds and test groups stayed fixed.\par\medskip
+\begin{minipage}{.44\linewidth}
+\begin{tikzpicture}[x=.86cm,y=.39cm,font=\footnotesize]
+\node[anchor=east] at (0,5.1){Round};
+\foreach \j/\name in {1/A,2/B,3/C,4/D,5/E}{
+\node at (\j-.5,5.1){\name};
+\node[anchor=east] at (0,5-\j){\j};
+\foreach \k in {1,...,5}{
+\ifnum\k=\j\relax\def\shade{black}\else\def\shade{black!14}\fi
+\fill[\shade] (\k-.96,5-\j-.41) rectangle (\k-.04,5-\j+.41);}}
+\fill[black!14] (0,-1.6) rectangle (.37,-.86);
+\node[right] at (.43,-1.23){Train};
+\fill (2.7,-1.6) rectangle (3.07,-.86);
+\node[right] at (3.13,-1.23){Test};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{.56\linewidth}\raggedright\small
+\textbf{Figure 2}\quad Five rounds of prediction\par\smallskip
+A--E are groups of survey areas. In each round, four groups supplied the averages and one tested them. Every household was tested once.\par\smallskip
+\note{For the 95\% intervals, we resampled areas within strata 999 times, keeping groups and spending cutoffs fixed.}
+\end{minipage}\par\medskip
 \textit{Interpretation.} The survey measures consumption under the existing PDS. It cannot tell us how a change in rations would affect nutrition or welfare.\par
 \vfill
 \note{Python (pandas and NumPy) produced the estimates. R checked the benchmarks. Rebuilding the report uses public aggregates. Refitting requires authorized survey records.}\par\medskip
