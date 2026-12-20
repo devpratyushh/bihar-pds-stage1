@@ -5,3 +5,4 @@ __pycache__/
 *.log
 !evidence/stage_1_R.log
 *.out
+.venv/
