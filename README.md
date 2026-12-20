@@ -1,6 +1,7 @@
 # Bihar cereal mix · Stage 1
 
 [Read the two-page PDF · Findings and six computation steps](report.pdf)  
+**[Supplement S1 · Interactive Streamlit app](#interactive-research-supplement)**<br>
 [Additional detail · 12 computations (optional)](computations.pdf)  
 [Full Stage 1 notes and supporting evidence](stage_1.md)
 
@@ -8,15 +9,21 @@
 
 ## Interactive research supplement
 
+**Supplement S1** accompanies the [two-page report](report.pdf). Explore the grain estimates in Table 1, the household comparisons in Figure 1 and the five prediction rounds in Figure 2.
+
+[Download the app and data (ZIP)](https://github.com/devpratyushh/bihar-pds-stage1/archive/refs/heads/main.zip) · [View the Streamlit source](app.py) · [Setup instructions](#run-the-supplement)
+
 ![Supplementary figures showing prediction errors and uncertainty](dashboard.png)
 
-Use Python 3.12 from the repository root. Only the committed aggregates in [evidence](evidence/) and the R benchmark log are needed. The app never opens the private register.
+### Run the supplement
+
+Extract the ZIP and open a terminal in the folder containing \`app.py\`. Use Python 3.12. Only the committed aggregates in [evidence](evidence/) and the R benchmark log are needed. The app never opens the private register.
 
     python3 -m venv .venv
     .venv/bin/python -m pip install -r requirements.txt
     .venv/bin/python -m streamlit run app.py
 
-Open [the local dashboard](http://localhost:8501) while the server is running. On Windows use the environment's Scripts/python.exe. Run `.venv/bin/python test_dashboard.py` for the control and chart checks.
+Open [the supplement on your computer](http://localhost:8501) while the server is running. On Windows use the environment's Scripts/python.exe. Run `.venv/bin/python test_dashboard.py` for the control and chart checks.
 
 | View | Explore |
 | --- | --- |
