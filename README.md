@@ -1,10 +1,10 @@
 # Bihar cereal mix · Stage 1
 
-[Read the one-page walkthrough](report.pdf)  
-[Stage 1 computations and what they established (one-page PDF)](computations.pdf)  
+[Read the two-page PDF · Findings and six computation steps](report.pdf)  
+[Additional detail · 12 computations (optional)](computations.pdf)  
 [Full Stage 1 notes and supporting evidence](stage_1.md)
 
-[Walkthrough source](report.tex) · [Table source](computations.tex) · [Estimates and intervals](evidence/stage_1_precision.csv)
+[Combined PDF source](report.tex) · [Table source](computations.tex) · [Estimates and intervals](evidence/stage_1_precision.csv)
 
 ## Recompile and verify
 

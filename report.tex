@@ -7,35 +7,56 @@
 \definecolor{sea}{HTML}{006E66}
 \definecolor{rust}{HTML}{AC4821}
 \definecolor{muted}{HTML}{475D70}
-\newcommand{\heading}[2]{\par\bigskip{\large\bfseries\textcolor{sea}{#1}\quad #2}\par\smallskip}
-\usepackage{booktabs,hyperref}
-\hypersetup{hidelinks}
 
+\usepackage{booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Bihar cereal consumption | Stage 1 results and methods}}
+\newcommand{\repo}{https://github.com/devpratyushh/bihar-pds-stage1}
+\newcommand{\link}[2]{\href{\repo/blob/main/#1}{\textcolor{sea}{\underline{#2}}}}
+\newcommand{\topline}[2]{{\small\bfseries BIHAR \quad / \quad PUBLIC DISTRIBUTION SYSTEM \hfill #1 \quad #2/2}\par
+{\color{sea}\rule{\linewidth}{1pt}}\par\bigskip}
+\newcommand{\footline}{\vfill{\color{ink!30}\rule{\linewidth}{.7pt}}\par\smallskip
+{\small Pratyush Mishra \quad / \quad IIT Bombay \hfill \href{\repo}{\textcolor{sea}{\underline{github.com/devpratyushh/bihar-pds-stage1}}}\par}}
+\newcommand{\titleline}[1]{{\fontsize{23}{27}\selectfont\bfseries #1\par}}
+\newcommand{\sectionline}[1]{{\large\bfseries #1\par}\smallskip}
 \begin{document}
 \color{ink}\raggedright
-{\bfseries BIHAR \quad / \quad PUBLIC DISTRIBUTION SYSTEM \hfill STAGE 1 \quad 2023--24}\par
-{\color{sea}\rule{\linewidth}{1pt}}\par\bigskip
-{\fontsize{22}{26}\selectfont\bfseries Predicting Bihar's cereal mix by district\par}
-\bigskip
-\colorbox{sea!7}{\parbox{\dimexpr\linewidth-2\fboxsep}{\medskip
-\begin{minipage}{.26\linewidth}\centering\color{sea}\fontsize{27}{31}\selectfont\bfseries 9.36\%\end{minipage}%
-\begin{minipage}{.71\linewidth}\large District averages reduced prediction error from \textbf{4.306 to 3.903 percentage points} compared with the statewide average.\end{minipage}\par\medskip}}\par
-\bigskip
-We tested both methods on \textbf{17,185 households} across 959 survey areas. In each of five rounds, we held out one group of areas and predicted its households' grain shares using the other four groups.\par
-\heading{01}{Which grains drove the improvement?}
-Mean absolute error (MAE) measures the average distance between predicted and reported shares in percentage points (pp). Gain measures the percentage drop in MAE.\par\medskip
+\topline{STAGE 1 \quad FINDINGS}{1}
+\titleline{Predicting Bihar’s cereal mix by district}
+\medskip
+{\color{muted}HCES 2023--24 \quad / \quad 17,185 Bihar households \quad / \quad 959 survey areas}\par
+\vfill
+\colorbox{sea!7}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}
+\medskip
+\begin{minipage}{.31\linewidth}\centering
+{\fontsize{32}{36}\selectfont\bfseries\color{sea}9.36\%}\par\smallskip
+\textbf{lower error}
+\end{minipage}%
+\begin{minipage}{.68\linewidth}
+\begin{tikzpicture}[x=1.6cm,y=1cm,font=\small]
+\foreach \y/\lab/\val/\col in {1/State/4.306/ink,.25/District/3.903/sea}{
+\node[left] at (0,\y){\lab};
+\fill[\col] (0,\y-.20) rectangle (\val,\y+.20);
+\node[right] at (\val,\y){\bfseries \val\ pp};}
+\end{tikzpicture}
+\end{minipage}\par\medskip
+\end{minipage}}\par
+\medskip
+Across five rounds of testing, district averages cut prediction error by \textbf{0.403 percentage points (pp)}.\par
+\vfill
+\sectionline{Rice and wheat drove the gain}
+{\small Mean absolute error (MAE) measures how far predictions missed reported grain shares.}\par\medskip
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
 Grain & State MAE (pp) & District MAE (pp) & Gain & 95\% interval for gain\\\midrule
-\input metrics.tex 
+\input metrics.tex
 \bottomrule
 \end{tabular*}\par\medskip
-
-Rice and wheat drove the gain. The coarse-grain interval crosses zero, so the evidence is inconclusive. Intervals use 999 bootstrap samples of survey areas.\par
-\heading{02}{How often did district predictions get worse?}
-Share of households whose error rose by more than 0.1 pp, grouped by monthly spending per person from lowest to highest fifth.\par\medskip
+{\small The gain for coarse grains is uncertain.\hfill \link{evidence/stage_1_precision.csv}{Verify estimates}}\par
+\vfill
+\sectionline{Whose predictions got worse?}
+{\small Share with an error increase above 0.1 pp, by monthly spending per person.}\par\medskip
 \input{bars.tex}
-\begin{tikzpicture}[x=2.98cm,y=.085cm,font=\small]
+\begin{tikzpicture}[x=2.98cm,y=.095cm,font=\small]
 \foreach \y in {0,10,...,50}{
 \draw[ink!15] (-.54,\y)--(4.54,\y);
 \node[left] at (-.54,\y){\y\%};}
@@ -46,14 +67,27 @@ Share of households whose error rose by more than 0.1 pp, grouped by monthly spe
 \node[above,rust,fill=white,inner sep=1.5pt] at (\x+.19,\u){\u};
 \node[below] at (\x,0){\lab};}
 \node[anchor=west] at (-.54,59){\textcolor{ink}{\rule{9pt}{9pt}} Rural\qquad\textcolor{rust}{\rule{9pt}{9pt}} Urban};
-\end{tikzpicture}\par\smallskip
-
-In the highest rural spending group, errors rose for \textbf{48.9\%} of households. The average gain tells us about prediction accuracy. It cannot establish whether changing PDS baskets would improve nutrition or welfare.\par
-\heading{03}{How did the survey checks perform?}
-Of 261,953 households nationwide, 261,245 had food records. Removing duplicate coarse-grain quantities resolved all 22 discrepancies across 398 comparisons. Monthly spending per person matched published averages after rounding (Rs.~4,122 rural and Rs.~6,996 urban).\par
-\vfill
-{\color{ink!35}\rule{\linewidth}{.6pt}}\par
-{\small\color{muted}Source: MoSPI, Household Consumption Expenditure Survey 2023--24. Survey-weighted estimates.\\[5pt]
-Pratyush Mishra \quad / \quad IIT Bombay \hfill
-\href{https://github.com/devpratyushh/bihar-pds-stage1}{\textcolor{sea}{\bfseries github.com/devpratyushh/bihar-pds-stage1}}\par}
+\end{tikzpicture}\par\medskip
+In the top rural spending fifth, \textbf{48.9\%} had larger errors. Prediction gains alone cannot establish welfare benefits.\par
+\footline
+\newpage
+\topline{STAGE 1 \quad METHODS}{2}
+\titleline{Six steps from survey records to results}
+\medskip
+\link{code/stage_1.py}{Python (pandas and NumPy)} estimated results. \link{code/stage_1_check.R}{R} checked key totals.\par\bigskip
+{\small\bfseries\color{muted}\makebox[.27\linewidth][l]{PHASE}\makebox[.365\linewidth][l]{METHOD}WHAT WE ESTABLISHED}\par
+\newcommand{\phase}[5]{\par{\color{ink!25}\rule{\linewidth}{.65pt}}\par\medskip
+\begin{minipage}[t]{.27\linewidth}{\large\bfseries\color{sea}1.#1}\par\smallskip\bfseries #2\end{minipage}%
+\begin{minipage}[t]{.34\linewidth}\raggedright #3\end{minipage}\hspace{.025\linewidth}%
+\begin{minipage}[t]{.365\linewidth}\raggedright #4\par\smallskip{\small #5}\end{minipage}\par\vfill}
+\phase{1}{Build the sample}{Linked household IDs. Required positive cereal intake and complete inputs.}{\textbf{17,255} Bihar households registered. \textbf{17,185} met all prediction criteria.}{\link{code/stage_1_build.py}{Build script} \quad \link{evidence/stage_1_states.csv}{State totals}}
+\phase{2}{Audit records}{Separated missing food records from zeros across 15 files.}{\textbf{261,245} of 261,953 households had food records. 708 were missing.}{\link{evidence/stage_1_2_linkage.csv}{Linkage audit}}
+\phase{3}{Reconcile grain}{Removed duplicate coarse grains and checked sums against survey item 129.}{\textbf{398 of 398} groups agreed, up from 376. Bihar was unchanged.}{\link{evidence/reconciliation.csv}{Before and after}}
+\phase{4}{Group spending}{Converted spending to 30 days per person. Split each spending fifth by sector.}{National averages matched published figures. \textbf{Rs.~4,122} rural and \textbf{Rs.~6,996} urban.}{\link{evidence/stage_1_R.log}{R results} \quad \link{evidence/stage_1_cuts.csv}{Cutoffs}}
+\phase{5}{Test predictions}{Held out one of five area groups at a time. Refit weighted means in 999 bootstrap samples.}{\textbf{9.36\%} lower MAE. The 95\% bootstrap interval for the gain was \textbf{3.52--11.30\%}.}{\link{code/stage_1.py}{Python code} \quad \link{evidence/stage_1_precision.csv}{Intervals}}
+\phase{6}{Check allocations}{Compared rice shares in reported PDS grain with three Bihar allocation snapshots.}{\textbf{79.41--80.79\%} reported versus \textbf{80\%} allocated. Actual deliveries remain unverified.}{\link{code/stage_1_supply.py}{Python code} \quad \link{evidence/stage_1_supply.csv}{Supply table}}
+{\color{sea}\rule{\linewidth}{1pt}}\par\medskip
+\textbf{Verify on GitHub}\quad \link{stage_1.md}{Full notes}\quad \link{verify.py}{Aggregate checks}\quad \link{README.md}{Rebuild instructions}\par\smallskip
+{\small\color{muted}The public files reproduce the report. Refitting requires authorized HCES microdata.}\par
+\footline
 \end{document}
