@@ -23,7 +23,7 @@
 {\large Using district averages reduced prediction error by \textbf{\color{sea}9.36\%} compared with using Bihar's statewide average. We first checked whether the survey measured spending and cereal quantities consistently.\par}
 \heading{01}{Which households enter the analysis?}
 India's 2023--24 Household Consumption Expenditure Survey covered 261,953 households. We linked 15 survey files by household identifier and kept the 708 missing food records separate from the 4,968 observed records with no positive cereal quantity.\par\medskip
-\pgfkeys{/pgf/number format/1000 sep={,}}
+\pgfkeys{/pgf/number format/fixed,/pgf/number format/1000 sep={,}}
 \begin{tikzpicture}[x=1cm,y=1cm]
 \foreach \x/\label/\india/\bihar in {0/Registered/261953/17255,5.8/Food record/261245/17246,11.6/Positive cereal total/256277/17185}{
 \fill[sea!7] (\x,0) rectangle +(5,2);
