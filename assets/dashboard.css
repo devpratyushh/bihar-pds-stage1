@@ -40,3 +40,15 @@
 .st-key-navigation [role=radiogroup]{border:0;margin:0}
 .abstract{max-width:none;text-wrap:pretty}
 @media(max-width:550px){.st-key-navigation [role=radiogroup]{display:grid;grid-template-columns:repeat(3,auto);column-gap:10px}}
+.phase-list{border-top:2px solid #254d60;border-bottom:1px solid #254d60}
+.phase-row{display:grid;grid-template-columns:45px 170px 1fr 65px;gap:12px;padding:18px 6px;align-items:baseline;border-top:1px solid #dae2e6;font:15px/1.5 Arial,sans-serif}
+.phase-row:first-child{border-top:none}
+.phase-row span{font:italic 19px Georgia;color:#246484}
+.phase-row b{font:normal 19px Georgia;color:#193849}
+.phase-row a{font-size:13px;text-align:right}
+.phase-row:hover{background:#f6f9fa}
+@media(max-width:790px){
+.phase-row{grid-template-columns:33px 1fr 60px;padding:14px 0;gap:6px}
+.phase-row div{grid-area:2/2/3/4}
+.phase-row a{grid-area:1/3}
+}

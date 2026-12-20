@@ -20,7 +20,9 @@
 \newcommand{\link}[2]{\href{\repo/blob/main/#1}{\underline{#2}}}
 \newcommand{\head}[1]{{\small Pratyush Mishra\quad\textit{IIT Bombay}\hfill Stage 1\enspace / \enspace #1}\par
 \vspace{-3pt}\rule{\linewidth}{.55pt}\par\vspace{17pt}}
-\newcommand{\supplement}{\href{\repo/\#interactive-research-supplement}{\underline{Streamlit supplement and setup}}}
+\newcommand{\appurl}{http://127.0.0.1:8501/}
+\newcommand{\sourcefile}[2]{\href{\appurl?source=#1}{\underline{#2}}}
+\newcommand{\supplement}{\href{\appurl}{\underline{Open Streamlit (local)}}\quad\href{\repo/\#interactive-research-supplement}{\underline{Setup}}}
 \newcommand{\foot}[1]{\vfill\rule{\linewidth}{.45pt}\par\smallskip
 {\small\href{\repo}{\underline{GitHub repository}}\qquad\supplement\hfill #1\quad / \quad 2}\par}
 \newcommand{\captionline}[2]{{\small\textbf{#1}\quad #2}\par\medskip}
@@ -47,7 +49,7 @@ Grain & State & District & Estimate & 95\% interval\\\midrule
 \bottomrule
 \end{tabular*}\par}
 \medskip
-\note{Errors are in percentage points (pp), averaged equally across grains. The coarse-grain interval includes zero. \link{evidence/stage_1_precision.csv}{Estimates and intervals}}
+\note{Errors are in percentage points (pp), averaged equally across grains. The coarse-grain interval includes zero. \sourcefile{stage_1_precision}{Estimates and intervals}}
 \vfill
 \captionline{Figure 1}{Households with larger errors under district prediction (\%)}
 \input{bars.tex}
@@ -85,12 +87,12 @@ We divided each grain's weight by the total weight of cereals consumed over 30 d
 \rule{\linewidth}{.75pt}\par\smallskip
 \makebox[.235\linewidth][l]{\textit{Step}}\makebox[.40\linewidth][l]{\textit{Calculation}}\textit{Finding and evidence}\par
 \rule{\linewidth}{.35pt}
-\step{1}{Sample}{Linked household records and required positive cereal intake and complete inputs.}{17,185 of 17,255 Bihar households entered the prediction test.}{\link{code/stage_1_build.py}{Python script}\quad\link{evidence/stage_1_states.csv}{State totals}}
-\step{2}{Coverage}{Checked 15 survey files. Kept missing food records separate from reported zeros.}{Of 261,953 households, 708 lacked food records.}{\link{evidence/stage_1_2_linkage.csv}{Linkage counts}}
-\step{3}{Quantities}{Removed double counting of coarse grains and checked sums against item 129.}{Discrepancies fell from 22 to zero across 398 groups. Bihar was unchanged.}{\link{evidence/reconciliation.csv}{Before and after}}
-\step{4}{Spending}{Converted spending to monthly amounts per person. Formed five weighted groups per state.}{National means matched published values of Rs.~4,122 rural and Rs.~6,996 urban.}{\link{code/stage_1_check.R}{R check}\quad\link{evidence/stage_1_cuts.csv}{Group thresholds}}
-\step{5}{Prediction}{Compared state and district averages on the same 959 survey areas (Figure 2).}{District averages reduced error by 9.36\% (95\% interval 3.52--11.30\%).}{\link{code/stage_1.py}{Python model}\quad\link{evidence/stage_1_precision.csv}{Results}}
-\step{6}{Allocation}{Compared PDS rice shares with three Bihar allocation records.}{Rice accounted for 79.41--80.79\% of reported PDS grain and 80\% of allocations.}{\link{code/stage_1_supply.py}{Python script}\quad\link{evidence/stage_1_supply.csv}{Allocation data}}
+\step{1}{Sample}{Linked household records and required positive cereal intake and complete inputs.}{17,185 of 17,255 Bihar households entered the prediction test.}{\link{code/stage_1_build.py}{Python script}\quad\sourcefile{stage_1_states}{State totals}}
+\step{2}{Coverage}{Checked 15 survey files. Kept missing food records separate from reported zeros.}{Of 261,953 households, 708 lacked food records.}{\sourcefile{stage_1_2_linkage}{Linkage counts}}
+\step{3}{Quantities}{Removed double counting of coarse grains and checked sums against item 129.}{Discrepancies fell from 22 to zero across 398 groups. Bihar was unchanged.}{\sourcefile{reconciliation}{Before and after}}
+\step{4}{Spending}{Converted spending to monthly amounts per person. Formed five weighted groups per state.}{National means matched published values of Rs.~4,122 rural and Rs.~6,996 urban.}{\link{code/stage_1_check.R}{R check}\quad\sourcefile{stage_1_cuts}{Group thresholds}}
+\step{5}{Prediction}{Compared state and district averages on the same 959 survey areas (Figure 2).}{District averages reduced error by 9.36\% (95\% interval 3.52--11.30\%).}{\link{code/stage_1.py}{Python model}\quad\sourcefile{stage_1_precision}{Results}}
+\step{6}{Allocation}{Compared PDS rice shares with three Bihar allocation records.}{Rice accounted for 79.41--80.79\% of reported PDS grain and 80\% of allocations.}{\link{code/stage_1_supply.py}{Python script}\quad\sourcefile{stage_1_supply}{Allocation data}}
 \rule{\linewidth}{.75pt}\par}
 \vfill
 \begin{minipage}{.44\linewidth}

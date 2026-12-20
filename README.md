@@ -13,7 +13,7 @@
 
 [Download the app and data (ZIP)](https://github.com/devpratyushh/bihar-pds-stage1/archive/refs/heads/main.zip) · [View the Streamlit source](app.py) · [Setup instructions](#run-the-supplement)
 
-![Supplementary figures showing prediction errors and uncertainty](dashboard.png)
+![Stage 1 results by phase with links to the source tables](dashboard.png)
 
 ### Run the supplement
 
@@ -23,10 +23,12 @@ Extract the ZIP and open a terminal in the folder containing \`app.py\`. Use Pyt
     .venv/bin/python -m pip install -r requirements.txt
     .venv/bin/python -m streamlit run app.py
 
-Open [the supplement on your computer](http://localhost:8501) while the server is running. On Windows use the environment's Scripts/python.exe. Run `.venv/bin/python test_dashboard.py` for the control and chart checks.
+Open [the supplement on your computer](http://127.0.0.1:8501/) while the server is running. The PDF's Streamlit and source table links use this local address. Start the app on port 8501 before following them. On Windows use the environment's Scripts/python.exe. Run `.venv/bin/python test_dashboard.py` for the control and chart checks.
 
 | View | Explore |
 | --- | --- |
+| Overview | Read the six findings in order and open each phase’s data. |
+| Source data | Inspect the ten published CSVs and R log, switch between table and raw text, or download the original file. |
 | Findings | Compare state and district prediction errors, relative gains and the five-fold test diagram. |
 | Households | Switch between larger, smaller and unchanged errors by spending fifth and sector. |
 | Districts | Rank Bihar survey codes by absolute error reduction. Hover for sample sizes and pointwise 95% intervals. |

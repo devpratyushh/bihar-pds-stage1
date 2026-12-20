@@ -85,17 +85,82 @@ def interval(df, labels, unit="%", color=BLUE):
     return fig
 
 
+# Public source files only. URL parameters select keys, never filesystem paths.
+SOURCES = {
+    "stage_1_states": ("1.1", "State baselines", "evidence/stage_1_states.csv"),
+    "stage_1_2_linkage": ("1.2", "Survey linkage", "evidence/stage_1_2_linkage.csv"),
+    "reconciliation": ("1.3", "Group discrepancies", "evidence/reconciliation.csv"),
+    "stage_1_3_totals": ("1.3", "Cereal totals", "evidence/stage_1_3_totals.csv"),
+    "stage_1_cuts": ("1.4", "Spending thresholds", "evidence/stage_1_cuts.csv"),
+    "stage_1_groups": ("1.4", "Group support", "evidence/stage_1_groups.csv"),
+    "benchmarks": ("1.4", "Independent R checks", "evidence/stage_1_R.log"),
+    "stage_1_precision": ("1.5", "Prediction estimates and intervals", "evidence/stage_1_precision.csv"),
+    "archived": ("1.5", "Archived household estimates", "evidence/gag_household_mae_by_mpce_quintile_sector.csv"),
+    "stage_1_supply": ("1.6", "Reported and allocated grain", "evidence/stage_1_supply.csv"),
+    "nfsa": ("1.6", "NFSA allocation snapshots", "notes/nfsa.csv"),
+}
+
+
+def source_view(keys, scope):
+    def label(key):
+        phase, name, _ = SOURCES[key]
+        return f"{phase}  ·  {name}"
+
+    selected = st.selectbox("Source file", keys, format_func=label, key=f"file_{scope}")
+    path = ROOT / SOURCES[selected][2]
+    raw = path.read_bytes()
+    if path.suffix == ".csv":
+        # Preserve the published precision, blank fields and zero-padded survey codes.
+        table = pd.read_csv(path, dtype=str, keep_default_na=False)
+        st.caption(f"{path.name}   ·   {len(table):,} rows   ·   {len(table.columns)} columns")
+        if st.radio("Display", ["Table", "Raw CSV"], horizontal=True, key=f"mode_{scope}",
+                    label_visibility="collapsed") == "Table":
+            st.dataframe(table, hide_index=True, width="stretch", height=min(430, 40+35*len(table)))
+        else:
+            st.code(raw.decode("utf-8"), language="text", height=410)
+    else:
+        st.caption(path.name)
+        st.code(raw.decode("utf-8"), language="text")
+    st.download_button("Download original file", raw, path.name,
+                       "text/csv" if path.suffix == ".csv" else "text/plain", key=f"save_{scope}")
+
+
+def source_page():
+    title("Source data", "Original published aggregates and R output. Household records remain private.")
+    source_view(list(SOURCES), "all")
+
+
 def evidence(df, name, sources):
-    with st.expander("Data and verification"):
-        st.markdown(" · ".join(f"[{s}.csv]({REPO}/blob/main/evidence/{s}.csv)" for s in sources))
-        st.dataframe(df, hide_index=True, width="stretch")
-        st.download_button("Download CSV", df.to_csv(index=False), name+".csv", "text/csv")
+    with st.expander("Source data and downloads"):
+        source_view(sources, name)
+        st.download_button("Download analysis extract", df.to_csv(index=False), name+".csv", "text/csv")
 
 
 P = read("stage_1_precision")
 S = read("stage_1_states")
 S.insert(1, "region", S.state.map(STATES))
 G = read("stage_1_groups")
+
+
+def overview():
+    title("Stage 1 findings", "Six phases from sample selection to allocation. Open any row’s data to inspect the published values.")
+    bihar = S[S.state.eq(10)].iloc[0]
+    precision = P[(P.metric == "gain_pct") & (P.domain == "overall")].iloc[0]
+    supply = read("stage_1_supply").query("state == 10")
+    rice = supply.reported_pds_rice_pct
+    gaps = read("reconciliation")
+    results = [
+        ("Sample", f"{precision.n:,} of {bihar.n:,} Bihar households met the prediction criteria.", "stage_1_states"),
+        ("Coverage", f"{S.observed.sum():,} of {S.n.sum():,} Indian households had food records.", "stage_1_2_linkage"),
+        ("Cereal quantities", f"Removing duplicate coarse grains resolved {gaps.old_gap_pp.ne(0).sum()} discrepancies across {len(gaps)} groups.", "reconciliation"),
+        ("Spending", "Monthly spending per person matched published averages of ₹4,122 rural and ₹6,996 urban.", "benchmarks"),
+        ("Prediction", f"District averages reduced error by {precision.estimate:.2f}% (95% interval {precision.low:.2f}–{precision.high:.2f}%).", "stage_1_precision"),
+        ("Allocation", f"Rice made up {rice.min():.2f}–{rice.max():.2f}% of reported PDS grain in Bihar, close to the 80% allocation.", "stage_1_supply"),
+    ]
+    rows = "".join(f'<div class="phase-row"><span>1.{i}</span><b>{name}</b>'
+                   f'<div>{finding}</div><a href="?source={key}" target="_self">Data ↗</a></div>'
+                   for i,(name,finding,key) in enumerate(results,1))
+    st.html(f'<div class="phase-list">{rows}</div>')
 
 
 def fold_diagram():
@@ -134,7 +199,7 @@ def findings():
     st.html(f"""<div class="footnote"><em>Notes.</em> Each of {g.psus:,.0f} survey areas was held out once
     in five rounds of prediction. The overall estimate weights the three grains equally.
     Intervals use 999 bootstrap samples. Prediction gains alone cannot establish welfare effects.
-    <a href="{REPO}/blob/main/evidence/stage_1_precision.csv">Source estimates</a></div>""")
+    </div>""")
     fold_diagram()
     evidence(P[P.metric.isin(["uniform_mae_pp","district_mae_pp","gain_pct"])],"grain_errors",["stage_1_precision"])
 
@@ -159,7 +224,7 @@ def households():
     st.caption("Weighted share of households · 95% intervals. Changes within ±0.1 pp count as unchanged.")
     cuts = read("stage_1_cuts").query("state == 10")
     st.caption("Bihar spending cutoffs (₹)  ·  " + "   /   ".join(f"{v:,.2f}" for v in cuts.upper_inclusive))
-    evidence(sel,"household_results",["stage_1_precision","stage_1_cuts","stage_1_groups"])
+    evidence(sel,"household_results",["stage_1_precision","stage_1_cuts","stage_1_groups","archived"])
 
 
 def districts():
@@ -212,7 +277,7 @@ def survey():
         st.dataframe(failures.drop(columns="supported").round(1).rename(columns={
             "state":"Region", "q":"Fifth", "sector":"Sector", "n":"Households",
             "psus":"Areas", "kish_n":"Effective n"}),hide_index=True,width="stretch")
-    evidence(files.reset_index(),"survey_audit",["stage_1_2_linkage","stage_1_3_totals","reconciliation"])
+    evidence(files.reset_index(),"survey_audit",["stage_1_2_linkage","stage_1_3_totals","reconciliation","benchmarks","stage_1_groups"])
 
 
 def states():
@@ -251,7 +316,7 @@ def states():
     fig.update_traces(marker_color=[BLUE if v==state else SLATE for v in shown.state])
     draw(fig, len(shown)*30+60)
     st.caption(f"Blue · {STATES[state]}   /   Grey · other regions")
-    evidence(supply,"allocation_windows",["stage_1_supply","stage_1_states"])
+    evidence(supply,"allocation_windows",["stage_1_supply","stage_1_states","nfsa"])
     st.download_button("Download all state averages",S.to_csv(index=False),"states.csv","text/csv")
 
 
@@ -263,8 +328,13 @@ st.html(f"""
 <div class="byline">Pratyush Mishra, IIT Bombay &nbsp; · &nbsp; Household Consumption Expenditure Survey, 2023–24</div>
 </header>
 """)
-pages = {"Findings":findings, "Households":households, "Districts":districts,
-         "Survey checks":survey, "States & PDS":states}
+pages = {"Overview":overview, "Survey checks":survey, "Households":households,
+         "Findings":findings, "Districts":districts, "States & PDS":states, "Source data":source_page}
+requested = st.query_params.get("source")
+if requested in SOURCES and st.session_state.get("opened_source") != requested:
+    st.session_state.opened_source = requested
+    st.session_state.navigation = "Source data"
+    st.session_state.file_all = requested
 page = st.radio("Explore",list(pages),key="navigation",horizontal=True,label_visibility="collapsed")
 pages[page]()
 st.divider()
